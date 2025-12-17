@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espalhe a Paz - GPC 2025</title>
+    <style>
+        :root {
+            --bg-color: #fdfbf7;
+            --text-color: #2c3e50;
+            --primary-color: #c0392b; /* Vermelho Natal */
+            --secondary-color: #27ae60; /* Verde Natal */
+            --accent-color: #f1c40f; /* Dourado */
+            --card-bg: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Modo Alto Contraste */
+        body.high-contrast {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --primary-color: #ffff00;
+            --secondary-color: #00ffff;
+            --accent-color: #ffffff;
+            --card-bg: #1a1a1a;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Barra de Acessibilidade */
+        .accessibility-bar {
+            background-color: var(--primary-color);
+            padding: 10px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .acc-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            color: var(--text-color);
+            padding: 5px 10px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .acc-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        /* Formulário */
+        .input-group {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border: 2px solid var(--accent-color);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        button.action-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        body.high-contrast button.action-btn {
+            color: #000;
+            font-weight: bold;
+        }
+
+        button.action-btn:hover {
+            transform: scale(1.02);
+            background-color: var(--accent-color);
+        }
+
+        /* Área do Cartão Gerado */
+        #result-area {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1s;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .message-box {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .share-btn {
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        /* Área Secreta (Modal) */
+        #secret-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            border: 4px solid var(--accent-color);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .secret-trigger {
+            cursor: pointer;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Audio Player oculto visualmente mas acessível */
+        audio {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="accessibility-bar" role="toolbar" aria-label="Ferramentas de acessibilidade">
+        <button class="acc-btn" onclick="toggleContrast()" aria-label="Alternar Alto Contraste">◐ Contraste</button>
+        <button class="acc-btn" onclick="resizeFont(1)" aria-label="Aumentar Fonte">A+</button>
+        <button class="acc-btn" onclick="resizeFont(-1)" aria-label="Diminuir Fonte">A-</button>
+        <button class="acc-btn" onclick="toggleAudio()" id="btnAudio" aria-label="Tocar Música de Fundo">🔇 Som</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>O Som da Paz</h1>
+            <p class="subtitle">Crie, reflita e espalhe a alegria neste Natal.</p>
+        </header>
+
+        <main>
+            <div class="input-group" id="input-section">
+                <p>O Natal é um momento de conexão. Digite seu nome e uma palavra que representa o <strong>sentido da paz</strong> para você hoje.</p>
+                
+                <label for="userName">Seu Nome:</label>
+                <input type="text" id="userName" placeholder="Ex: Maria" aria-required="true">
+
+                <label for="userKeyword">Sua palavra de Paz:</label>
+                <input type="text" id="userKeyword" placeholder="Ex: Esperança, Perdão, Calma..." aria-required="true">
+
+                <button class="action-btn" onclick="generateCard()">✨ Gerar Meu Cartão da Paz</button>
+            </div>
+
+            <div id="result-area" aria-live="polite">
+                <h2>Seu Cartão Personalizado</h2>
+                <canvas id="cardCanvas" width="800" height="800" role="img" aria-label="Imagem gerada com uma pomba da paz e elementos florais natalinos contendo seu nome"></canvas>
+                
+                <div class="message-box">
+                    <p id="generated-text"></p>
+                    <button class="acc-btn" onclick="readMessage()" aria-label="Ouvir mensagem">🔊 Ouvir Mensagem</button>
+                </div>
+
+                <p><strong>A paz se multiplica quando compartilhada.</strong> Baixe seu cartão e envie para quem você ama.</p>
+                
+                <a id="downloadLink" class="share-btn" download="meu_cartao_de_paz.jpg">📥 Baixar Imagem (JPG)</a>
+                <button class="share-btn" onclick="location.reload()">🔄 Criar Outro</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>© <span class="secret-trigger" onclick="openSecretLogin()">Pessoa Anjo GPC 2025</span>. Todos os direitos reservados.</p>
+            <p>Acessibilidade: Leitura em voz alta, Autocontraste e Fontes ampliadas.</p>
+        </footer>
+    </div>
+
+    <div id="secret-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSecretModal()">✖</span>
+            
+            <div id="login-step">
+                <h3>Área Restrita</h3>
+                <p>Digite a senha do Anjo:</p>
+                <input type="password" id="secretPass" placeholder="Senha">
+                <button class="action-btn" onclick="checkSecret()">Acessar</button>
+            </div>
+
+            <div id="adrielle-content" style="display: none;">
+                <h2 style="color:var(--primary-color)">Para Adrielle</h2>
+                <canvas id="secretCanvas" width="800" height="800" style="width:100%; border-radius:10px;"></canvas>
+                <div class="message-box">
+                    <p id="adrielle-text">Adrielle, que a suavidade da sua alma continue iluminando os caminhos por onde passa. Você é a personificação da gentileza.</p>
+                    <button class="acc-btn" onclick="readAdrielle()">🔊 Ouvir Mensagem</button>
+                </div>
+                <a id="downloadSecretLink" class="share-btn" download="cartao_adrielle.jpg">📥 Baixar Cartão Especial</a>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgAudio" loop>
+        <source src="https://upload.wikimedia.org/wikipedia/commons/6/60/Silent_Night_piano.ogg" type="audio/ogg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <script>
+        /* --- Configurações Iniciais --- */
+        let currentFontSize = 100;
+        const synth = window.speechSynthesis;
+        const audio = document.getElementById('bgAudio');
+        let isAudioPlaying = false;
+
+        /* --- Acessibilidade --- */
+        
+        // Autocontraste
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        // Ampliação de Fonte
+        function resizeFont(direction) {
+            if (direction === 1) currentFontSize += 10;
+            else if (direction === -1) currentFontSize -= 10;
+            document.body.style.fontSize = currentFontSize + "%";
+        }
+
+        // Áudio Ambiente
+        function toggleAudio() {
+            if (isAudioPlaying) {
+                audio.pause();
+                document.getElementById('btnAudio').textContent = "🔇 Som";
+            } else {
+                audio.volume = 0.3; // Volume suave
+                audio.play().catch(e => alert("Interaja com a página para tocar o áudio."));
+                document.getElementById('btnAudio').textContent = "🎵 Som Ativo";
+            }
+            isAudioPlaying = !isAudioPlaying;
+        }
+
+        // Leitura de Texto (TTS) - Voz Feminina PT-BR
+        function speakText(text) {
+            if (synth.speaking) {
+                console.error('speechSynthesis.speaking');
+                return;
+            }
+            const utterThis = new SpeechSynthesisUtterance(text);
+            
+            // Tentar encontrar voz feminina PT-BR
+            const voices = synth.getVoices();
+            const brVoice = voices.find(v => v.lang === 'pt-BR' && (v.name.includes('Google') || v.name.includes('Female')));
+            
+            if (brVoice) utterThis.voice = brVoice;
+            else utterThis.lang = 'pt-BR'; // Fallback
+
+            utterThis.pitch = 1;
+            utterThis.rate = 1;
+            synth.speak(utterThis);
+        }
+
+        /* --- Lógica Principal: Gerar Cartão --- */
+
+        function generateCard() {
+            const name = document.getElementById('userName').value.trim();
+            const keyword = document.getElementById('userKeyword').value.trim();
+
+            if (!name || !keyword) {
+                alert("Por favor, preencha seu nome e sua palavra de paz.");
+                return;
+            }
+
+            // 1. Gerar Mensagem
+            const messages = [
+                `Que a ${keyword} floresça em seu coração, ${name}, trazendo luz para todos ao seu redor.`,
+                `${name}, que neste Natal a ${keyword} seja o presente mais valioso que você compartilha.`,
+                `Paz é construir um mundo onde a ${keyword} guia nossos passos. Obrigado por fazer parte disso, ${name}.`
+            ];
+            const finalMessage = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('generated-text').innerText = finalMessage;
+
+            // 2. Gerar Imagem no Canvas
+            const canvas = document.getElementById('cardCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Fundo
+            const grd = ctx.createLinearGradient(0, 0, 0, 800);
+            grd.addColorStop(0, "#c0392b"); // Vermelho
+            grd.addColorStop(1, "#8e44ad"); // Roxo suave
+
+            ctx.fillStyle = grd;
+            ctx.fillRect(0, 0, 800, 800);
+
+            // Elementos Decorativos (Círculos/Luzes)
+            for(let i=0; i<30; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random()*800, Math.random()*800, Math.random()*10, 0, 2 * Math.PI);
+                ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
+                ctx.fill();
+            }
+
+            // Desenhar Pomba (Estilizada Simples)
+            ctx.fillStyle = "#fff";
+            ctx.beginPath();
+            ctx.ellipse(400, 300, 80, 50, 0, 0, 2 * Math.PI); // Corpo
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(460, 270, 30, 0, 2 * Math.PI); // Cabeça
+            ctx.fill();
+            // Asas
+            ctx.beginPath();
+            ctx.moveTo(400, 300);
+            ctx.quadraticCurveTo(400, 100, 600, 200);
+            ctx.quadraticCurveTo(500, 300, 400, 300);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+            ctx.fill();
+
+            // Texto no Canvas
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            
+            // Nome
+            ctx.font = "bold 60px 'Segoe UI'";
+            ctx.fillText(name, 400, 500);
+
+            // Palavra Chave
+            ctx.font = "italic 40px 'Segoe UI'";
+            ctx.fillStyle = "#f1c40f";
+            ctx.fillText(`"${keyword}"`, 400, 560);
+
+            // Rodapé da Imagem
+            ctx.font = "20px 'Segoe UI'";
+            ctx.fillStyle = "#ecf0f1";
+            ctx.fillText("Pessoa Anjo GPC 2025", 400, 750);
+
+            // 3. Preparar Download
+            const dataURL = canvas.toDataURL("image/jpeg");
+            document.getElementById('downloadLink').href = dataURL;
+
+            // 4. Mostrar Resultados e Falar
+            document.getElementById('input-section').style.display = 'none';
+            document.getElementById('result-area').style.display = 'block';
+            
+            speakText(finalMessage);
+        }
+
+        function readMessage() {
+            const text = document.getElementById('generated-text').innerText;
+            speakText(text);
+        }
+
+        /* --- Área Secreta --- */
+        function openSecretLogin() {
+            document.getElementById('secret-modal').style.display = 'flex';
+        }
+
+        function closeSecretModal() {
+            document.getElementById('secret-modal').style.display = 'none';
+        }
+
+        function checkSecret() {
+            const pass = document.getElementById('secretPass').value;
+            if (pass === "Pessoa@Anjo2025") {
+                document.getElementById('login-step').style.display = 'none';
+                document.getElementById('adrielle-content').style.display = 'block';
+                generateAdrielleCard();
+            } else {
+                alert("Senha incorreta. Tente novamente.");
+            }
+        }
+
+        function generateAdrielleCard() {
+            const canvas = document.getElementById('secretCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Fundo Especial Dourado/Verde
+            const grd = ctx.createLinearGradient(0, 0, 800, 800);
+            grd.addColorStop(0, "#11998e"); 
+            grd.addColorStop(1, "#38ef7d");
+
+            ctx.fillStyle = grd;
+            ctx.fillRect(0, 0, 800, 800);
+
+            // Decoração Floral
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 80px 'Segoe UI'";
+            ctx.textAlign = "center";
+            ctx.fillText("Adrielle", 400, 400);
+
+            ctx.font = "italic 40px 'Segoe UI'";
+            ctx.fillText("A Doçura do Natal", 400, 480);
+            
+            // Desenhar Flor Estilizada
+            ctx.strokeStyle = "white";
+            ctx.lineWidth = 5;
+            for(let i=0; i<6; i++) {
+                ctx.beginPath();
+                ctx.ellipse(400, 250, 20, 80, i, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+            
+            ctx.fillStyle = "#f1c40f";
+            ctx.beginPath();
+            ctx.arc(400, 250, 20, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Créditos
+            ctx.font = "20px 'Segoe UI'";
+            ctx.fillStyle = "#fff";
+            ctx.fillText("Especial para Adrielle - Pessoa Anjo GPC 2025", 400, 750);
+
+            const dataURL = canvas.toDataURL("image/jpeg");
+            document.getElementById('downloadSecretLink').href = dataURL;
+
+            // Falar mensagem automaticamente ao abrir
+            const msg = document.getElementById('adrielle-text').innerText;
+            speakText(msg);
+        }
+
+        function readAdrielle() {
+            const msg = document.getElementById('adrielle-text').innerText;
+            speakText(msg);
+        }
+
+        // Carregar vozes ao iniciar
+        window.speechSynthesis.onvoiceschanged = function() {
+            // Garante que as vozes estejam carregadas
+        };
+
+    </script>
+</body>
+</html>
